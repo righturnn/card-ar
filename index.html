@@ -24,7 +24,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <title>萬聖節快樂 AR</title>
+  <title>各位市民朋友大家好</title>
 
   <!-- A-Frame + MindAR + aframe-extras（播放模型內建動畫用） -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
@@ -48,38 +48,12 @@
     }
     #loading.done { opacity: 0; pointer-events: none; }
 
-    #info-panel {
-      position: fixed; left: 16px; right: 16px; bottom: 24px; z-index: 20;
-      background: #fff; color: #222; border-radius: 16px; padding: 18px 20px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.3);
-      transform: translateY(140%); transition: transform .35s ease;
-    }
-    #info-panel.show { transform: translateY(0); }
-    #info-panel h2 { margin: 0 0 6px; font-size: 18px; }
-    #info-panel p  { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: #555; }
-    #info-panel .row { display: flex; gap: 10px; }
-    #info-panel a, #info-panel button {
-      flex: 1; text-align: center; padding: 10px; border-radius: 10px; border: 0;
-      font-size: 15px; text-decoration: none; cursor: pointer;
-    }
-    #info-panel a { background: #f97316; color: #fff; }
-    #info-panel button { background: #eee; color: #333; }
   </style>
 </head>
 
 <body>
   <div id="loading">🎃 載入中…</div>
-  <div id="scan-hint">📷 請將鏡頭對準萬聖節卡片</div>
-
-  <!-- 點「i」按鈕會打開的中文面板：文字和連結可自行修改 -->
-  <div id="info-panel">
-    <h2>🎃 萬聖節快樂！</h2>
-    <p>點一下車子，它會轉一圈喔！這裡可以放活動介紹或想說的話。</p>
-    <div class="row">
-      <a href="https://example.com" target="_blank" rel="noopener">了解更多</a>
-      <button id="close-panel">關閉</button>
-    </div>
-  </div>
+  <div id="scan-hint">📷 請將鏡頭對準卡片</div>
 
   <a-scene
     mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 1; uiScanning: no; filterMinCF: 0.0001; filterBeta: 0.001"
@@ -108,9 +82,6 @@
         animation__enter="property: scale; from: 0 0 0; to: 1 1 1; dur: 800; easing: easeOutElastic; startEvents: ar-enter"
         animation__exit="property: scale; to: 0 0 0; dur: 150; easing: easeInQuad; startEvents: ar-exit">
 
-        <!-- 半透明橘色底板（跟卡片一樣大） -->
-        <a-plane width="1" height="1.778" color="#f97316" opacity="0.15"></a-plane>
-
         <!-- ===== 3D 車子 =====
              CAR_POSITION：外層 position（x 左右、y 上下、z 浮起高度）
              點擊時繞著卡片垂直軸轉一圈 -->
@@ -118,25 +89,14 @@
           animation__float="property: position; from: 0 -0.25 0.03; to: 0 -0.25 0.12; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine"
           animation__spin="property: rotation; from: 0 0 0; to: 0 0 360; dur: 900; easing: easeInOutCubic; startEvents: tapped">
 
-          <!-- CAR_SCALE：0.16 約佔卡片寬度一半；想更大就改 0.2 -->
+          <!-- CAR_SCALE：數字越大車子越大 -->
           <!-- rotation 90 0 0：讓車子「站」在卡片上 -->
-          <a-gltf-model src="#car-model" rotation="90 0 0" scale="0.16 0.16 0.16"
+          <a-gltf-model src="#car-model" rotation="90 0 0" scale="0.5 0.5 0.5"
             animation-mixer="clip: *; loop: repeat"></a-gltf-model>
 
-          <!-- 看不見的點擊範圍，讓手指比較好點到車子 -->
-          <a-box width="0.7" height="0.9" depth="1" position="0 0 0.45"
+          <!-- 看不見的點擊範圍，讓手指比較好點到車子（跟著車子大小調整過） -->
+          <a-box width="2.2" height="2.8" depth="3" position="0 0 1.4"
             material="opacity: 0; transparent: true; depthWrite: false"></a-box>
-        </a-entity>
-
-        <!-- 上方英文字（3D 文字不支援中文） -->
-        <a-text value="HAPPY HALLOWEEN!" align="center" color="#ffffff" width="2"
-          position="0 0.75 0.05"
-          animation="property: position; from: 0 0.73 0.05; to: 0 0.78 0.05; dir: alternate; loop: true; dur: 900; easing: easeInOutSine"></a-text>
-
-        <!-- 右下角「i」按鈕：打開中文面板 -->
-        <a-entity id="info-btn" class="clickable" position="0.38 -0.78 0.06">
-          <a-circle radius="0.08" color="#ffffff"></a-circle>
-          <a-text value="i" align="center" color="#f97316" width="1.8" position="0 0 0.01"></a-text>
         </a-entity>
       </a-entity>
     </a-entity>
@@ -146,11 +106,9 @@
     const scene   = document.querySelector('a-scene');
     const hint    = document.getElementById('scan-hint');
     const loading = document.getElementById('loading');
-    const panel   = document.getElementById('info-panel');
     const target0 = document.getElementById('target0');
     const content = document.getElementById('content0');
     const hero    = document.getElementById('hero');
-    const infoBtn = document.getElementById('info-btn');
 
     // 相機啟動後關掉載入畫面
     scene.addEventListener('arReady', () => loading.classList.add('done'));
@@ -165,7 +123,6 @@
     target0.addEventListener('targetLost', () => {
       hint.classList.remove('hidden');
       content.emit('ar-exit');
-      panel.classList.remove('show');
     });
 
     // 點車子 → 轉一圈 + 震動
@@ -178,9 +135,6 @@
       if (navigator.vibrate) navigator.vibrate(30);
       setTimeout(() => { spinning = false; }, 950);
     });
-
-    infoBtn.addEventListener('click', () => panel.classList.add('show'));
-    document.getElementById('close-panel').addEventListener('click', () => panel.classList.remove('show'));
 
     // 錯誤提示
     scene.addEventListener('arError', () => {
