@@ -71,8 +71,8 @@
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
     <!-- 燈光：讓車子顏色比較亮 -->
-    <a-entity light="type: ambient; intensity: 5.0"></a-entity>
-    <a-entity light="type: directional; intensity: 3.0" position="0.5 1 1"></a-entity>
+    <a-entity light="type: ambient; intensity: 10.0"></a-entity>
+    <a-entity light="type: directional; intensity: 5.0" position="1 1 1"></a-entity>
 
     <!-- 卡片座標：寬 = 1、高 = 1.778（直式），中心在 (0,0,0)，z 正方向 = 浮出卡片 -->
     <a-entity id="target0" mindar-image-target="targetIndex: 0">
@@ -90,7 +90,7 @@
           animation__spin="property: rotation; from: 0 0 0; to: 0 0 360; dur: 900; easing: easeInOutCubic; startEvents: tapped">
 
           <!-- CAR_SCALE：數字越大車子越大 -->
-          <!-- rotation 90 0 0：讓車子「站」在卡片上 -->
+          <!-- rotation 75 0 0：讓車子「站」在卡片上 -->
           <a-gltf-model src="#car-model" rotation="90 0 0" scale="0.5 0.5 0.5"
             animation-mixer="clip: *; loop: repeat"></a-gltf-model>
 
